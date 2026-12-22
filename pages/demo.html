@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Demo — ZENIX SENSI BOT</title>
+  <link rel="icon" href="https://i.postimg.cc/0y34jg5H/file-0000000064188211948d8a26e235d878.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <img src="https://i.postimg.cc/0y34jg5H/file-0000000064188211948d8a26e235d878.png" alt="ZENIX Icon" onerror="this.src='../assets/logo/zenix-sensi-bot-icon.png'" />
+      <span>ZENIX <span class="accent">SENSI BOT</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a class="active" href="demo.html">Interactive Demo</a></li>
+      <li><a href="download.html">Download APK</a></li>
+      <li><a href="manual.html">User Manual</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="about.html">Developer</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="badge badge-warn">Browser Simulation • Sample / Demo Data Only</span>
+      <h2>Interactive Web Demo</h2>
+      <p>This interactive simulation demonstrates the interface and controls of ZENIX SENSI BOT. It runs entirely in your browser and <strong>does not scan real Android hardware</strong>. All device values shown are sample/demo data.</p>
+    </div>
+
+    <div class="demo-shell">
+      <nav class="demo-nav" aria-label="Demo Sections">
+        <button class="demo-tab active" data-demo-tab="dashboard">🏠 Home Dashboard</button>
+        <button class="demo-tab" data-demo-tab="sensi">🎯 Sensi Studio</button>
+        <button class="demo-tab" data-demo-tab="device">📱 Device Information</button>
+        <button class="demo-tab" data-demo-tab="dpi">📐 DPI Lab</button>
+        <button class="demo-tab" data-demo-tab="drag">⚡ Drag Lab</button>
+        <button class="demo-tab" data-demo-tab="hud">🎮 HUD Designer</button>
+        <button class="demo-tab" data-demo-tab="perf">📊 Performance Lab</button>
+        <button class="demo-tab" data-demo-tab="storage">💾 Storage Overview</button>
+        <button class="demo-tab" data-demo-tab="vault">🗄️ Profile Vault</button>
+        <hr style="border:0;border-top:1px solid var(--border);margin:6px 0;" />
+        <button class="btn btn-ghost" id="demo-reset-btn" style="width:100%;font-size:0.85rem;padding:9px;">↺ Reset Demo</button>
+      </nav>
+
+      <div class="demo-panel">
+        <!-- Dashboard -->
+        <div class="demo-view active" id="view-dashboard">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+            <h3 style="margin:0;">Home Dashboard <small style="color:var(--text-muted);font-weight:400;">(Sample)</small></h3>
+            <span class="badge">Active Profile: <span id="dash-profile-name">Balanced Default</span></span>
+          </div>
+          <div class="grid grid-3">
+            <div class="card" style="padding:16px;"><div style="color:var(--text-muted);font-size:0.82rem;">Sample RAM</div><div style="font-size:1.5rem;font-weight:800;color:var(--green-hi);">6 GB</div></div>
+            <div class="card" style="padding:16px;"><div style="color:var(--text-muted);font-size:0.82rem;">Sample DPI</div><div style="font-size:1.5rem;font-weight:800;color:var(--green-hi);" id="dash-dpi">411</div></div>
+            <div class="card" style="padding:16px;"><div style="color:var(--text-muted);font-size:0.82rem;">Saved Profiles</div><div style="font-size:1.5rem;font-weight:800;color:var(--green-hi);" id="dash-count">1</div></div>
+          </div>
+          <div class="notice" style="margin-top:18px;">Tip: Adjust sliders in <strong>Sensi Studio</strong>, test gestures in <strong>Drag Lab</strong>, or save custom profiles in <strong>Profile Vault</strong> (stored locally in your browser's localStorage).</div>
+        </div>
+
+        <!-- Sensi Studio -->
+        <div class="demo-view" id="view-sensi">
+          <h3 style="margin-top:0;">Sensi Studio</h3>
+          <div id="sensi-sliders"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button class="btn btn-primary" id="save-current-sensi">Save to Profile Vault</button>
+          </div>
+        </div>
+
+        <!-- Device Info -->
+        <div class="demo-view" id="view-device">
+          <h3 style="margin-top:0;">Device Information <span class="badge badge-warn">Sample Data</span></h3>
+          <table class="spec-table">
+            <tr><th>Phone Model</th><td>Sample Android Device (Demo)</td></tr>
+            <tr><th>Android Version</th><td>Android 13 (Sample)</td></tr>
+            <tr><th>Processor</th><td>Octa-Core 2.2 GHz (Sample)</td></tr>
+            <tr><th>RAM</th><td>6 GB (Sample)</td></tr>
+            <tr><th>Display Resolution</th><td>1080 × 2460 px (Sample)</td></tr>
+            <tr><th>Refresh Rate</th><td>120 Hz (Sample)</td></tr>
+            <tr><th>Display Density</th><td>411 dpi (Sample)</td></tr>
+            <tr><th>Battery</th><td>78% • Good (Sample)</td></tr>
+          </table>
+        </div>
+
+        <!-- DPI Lab -->
+        <div class="demo-view" id="view-dpi">
+          <h3 style="margin-top:0;">DPI Lab</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;">Preview how different DPI ranges are recommended as guidance. Normal Android apps cannot automatically modify protected system DPI settings.</p>
+          <div class="slider-row">
+            <label><span>Simulated Current DPI</span><strong id="dpi-val">411</strong></label>
+            <input type="range" id="dpi-slider" min="320" max="600" value="411" />
+          </div>
+          <div class="card" style="padding:16px;">
+            <strong>Guidance Preview:</strong>
+            <p id="dpi-guidance" style="margin:6px 0 0;">Balanced everyday & gaming range. Comfortable touch control.</p>
+          </div>
+        </div>
+
+        <!-- Drag Lab -->
+        <div class="demo-view" id="view-drag">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h3 style="margin:0;">Drag Lab</h3>
+            <button class="btn btn-ghost" id="clear-drag" style="padding:7px 12px;font-size:0.85rem;">Clear Path</button>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Swipe upward inside the pad to measure simulated drag distance and gesture duration.</p>
+          <div class="drag-pad" id="drag-pad">
+            <canvas class="drag-canvas" id="drag-canvas"></canvas>
+            <span id="drag-hint">Swipe / Drag here</span>
+          </div>
+          <div class="grid grid-2" style="margin-top:14px;">
+            <div class="card" style="padding:14px;"><small style="color:var(--text-muted);">Swipe Distance</small><div id="drag-dist" style="font-size:1.3rem;font-weight:800;color:var(--green-hi);">0 px</div></div>
+            <div class="card" style="padding:14px;"><small style="color:var(--text-muted);">Gesture Duration</small><div id="drag-time" style="font-size:1.3rem;font-weight:800;color:var(--green-hi);">0 ms</div></div>
+          </div>
+        </div>
+
+        <!-- HUD Designer -->
+        <div class="demo-view" id="view-hud">
+          <h3 style="margin-top:0;">HUD Designer</h3>
+          <div class="slider-row">
+            <label><span>Fire Button Size</span><strong id="hud-size-val">58 px</strong></label>
+            <input type="range" id="hud-size" min="38" max="88" value="58" />
+          </div>
+          <div class="slider-row">
+            <label><span>Fire Button X (%)</span><strong id="hud-x-val">78%</strong></label>
+            <input type="range" id="hud-x" min="50" max="90" value="78" />
+          </div>
+          <div class="slider-row">
+            <label><span>Fire Button Y (%)</span><strong id="hud-y-val">68%</strong></label>
+            <input type="range" id="hud-y" min="30" max="85" value="68" />
+          </div>
+          <div class="hud-stage">
+            <div class="hud-btn-mock" id="hud-fire" style="width:58px;height:58px;left:78%;top:68%;">FIRE</div>
+            <div class="hud-btn-mock" style="width:42px;height:42px;left:18%;top:68%;opacity:0.7;">MOVE</div>
+            <div class="hud-btn-mock" style="width:38px;height:38px;left:86%;top:42%;opacity:0.7;">AIM</div>
+          </div>
+        </div>
+
+        <!-- Performance Lab -->
+        <div class="demo-view" id="view-perf">
+          <h3 style="margin-top:0;">Performance Lab <span class="badge badge-warn">Sample Data</span></h3>
+          <div class="grid grid-2">
+            <div class="card" style="padding:16px;"><strong>RAM Status (Sample)</strong><p>3.8 GB used / 6.0 GB total</p></div>
+            <div class="card" style="padding:16px;"><strong>Battery (Sample)</strong><p>78% • Charging: No</p></div>
+            <div class="card" style="padding:16px;"><strong>Thermal Note (Sample)</strong><p>Normal operating range (34°C sample)</p></div>
+            <div class="card" style="padding:16px;"><strong>Guidance</strong><p>Close heavy background apps and lower screen brightness slightly during long sessions.</p></div>
+          </div>
+        </div>
+
+        <!-- Storage Overview -->
+        <div class="demo-view" id="view-storage">
+          <h3 style="margin-top:0;">Storage Overview <span class="badge badge-warn">Sample Data</span></h3>
+          <table class="spec-table">
+            <tr><th>Total Storage (Sample)</th><td>128 GB</td></tr>
+            <tr><th>Used Space (Sample)</th><td>74 GB (58%)</td></tr>
+            <tr><th>Available Free (Sample)</th><td>54 GB (42%)</td></tr>
+            <tr><th>Recommendation</th><td>Keep at least 15–20% free storage for smooth updates and app caching.</td></tr>
+          </table>
+        </div>
+
+        <!-- Profile Vault -->
+        <div class="demo-view" id="view-vault">
+          <h3 style="margin-top:0;">Profile Vault</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Create and manage sample sensitivity profiles stored locally in your browser.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+            <input class="input" id="new-profile-name" placeholder="New profile name (e.g. Rush 120Hz)" style="flex:1;min-width:200px;" />
+            <button class="btn btn-primary" id="create-profile-btn">Create Profile</button>
+          </div>
+          <div id="profile-list" class="grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:0;padding-top:0;">
+      <span>BUILT BY AJIT // ZENIX ♾️</span>
+      <span>Browser simulation — sample/demo data only.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script src="../script.js"></script>
+<script>
+  const STORAGE_KEY = "zenix_sensi_demo_profiles_v1";
+  const DEFAULT_SENSI = { General: 95, "Red Dot": 88, "2X Scope": 76, "4X Scope": 64, "Sniper Scope": 48, "Free Look": 70 };
+  let state = { sensi: { ...DEFAULT_SENSI }, profiles: [] };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        state = JSON.parse(raw);
+      } else {
+        state.profiles = [{ name: "Balanced Default", sensi: { ...DEFAULT_SENSI } }];
+      }
+    } catch {
+      state.profiles = [{ name: "Balanced Default", sensi: { ...DEFAULT_SENSI } }];
+    }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    document.getElementById("dash-count").textContent = state.profiles.length;
+  }
+
+  // Tabs
+  document.querySelectorAll("[data-demo-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = btn.getAttribute("data-demo-tab");
+      document.querySelectorAll("[data-demo-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".demo-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + t));
+    });
+  });
+
+  // Render Sliders
+  function renderSliders() {
+    const wrap = document.getElementById("sensi-sliders");
+    wrap.innerHTML = "";
+    Object.keys(DEFAULT_SENSI).forEach((k) => {
+      const val = state.sensi[k] ?? DEFAULT_SENSI[k];
+      const row = document.createElement("div");
+      row.className = "slider-row";
+      row.innerHTML = `<label><span>${k}</span><strong id="val-${k.replace(/\s+/g,'')}">${val}</strong></label>
+        <input type="range" min="0" max="200" value="${val}" data-sensi-key="${k}" />`;
+      row.querySelector("input").addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        state.sensi[k] = v;
+        document.getElementById("val-" + k.replace(/\s+/g,"")).textContent = v;
+        saveState();
+      });
+      wrap.appendChild(row);
+    });
+  }
+
+  // Render Profiles
+  function renderProfiles() {
+    const list = document.getElementById("profile-list");
+    list.innerHTML = "";
+    state.profiles.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.padding = "14px";
+      card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div><strong>${p.name}</strong><div style="font-size:0.82rem;color:var(--text-muted);font-family:var(--mono);">Gen:${p.sensi.General} | RD:${p.sensi["Red Dot"]} | 2X:${p.sensi["2X Scope"]} | 4X:${p.sensi["4X Scope"]}</div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" style="padding:6px 10px;font-size:0.8rem;" data-load="${idx}">Load</button>
+          <button class="btn btn-ghost" style="padding:6px 10px;font-size:0.8rem;" data-del="${idx}">Delete</button>
+        </div>
+      </div>`;
+      card.querySelector("[data-load]").addEventListener("click", () => {
+        state.sensi = { ...p.sensi };
+        document.getElementById("dash-profile-name").textContent = p.name;
+        renderSliders();
+        saveState();
+      });
+      card.querySelector("[data-del]").addEventListener("click", () => {
+        state.profiles.splice(idx, 1);
+        renderProfiles();
+        saveState();
+      });
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("create-profile-btn").addEventListener("click", () => {
+    const input = document.getElementById("new-profile-name");
+    const name = input.value.trim();
+    if (!name) return;
+    state.profiles.push({ name, sensi: { ...state.sensi } });
+    input.value = "";
+    renderProfiles();
+    saveState();
+  });
+
+  document.getElementById("save-current-sensi").addEventListener("click", () => {
+    const name = "Custom " + (state.profiles.length + 1);
+    state.profiles.push({ name, sensi: { ...state.sensi } });
+    document.getElementById("dash-profile-name").textContent = name;
+    renderProfiles();
+    saveState();
+  });
+
+  // DPI Lab
+  const dpiSlider = document.getElementById("dpi-slider");
+  dpiSlider.addEventListener("input", () => {
+    const v = Number(dpiSlider.value);
+    document.getElementById("dpi-val").textContent = v;
+    document.getElementById("dash-dpi").textContent = v;
+    const g = document.getElementById("dpi-guidance");
+    if (v < 390) g.textContent = "Lower DPI: Larger UI elements, slower sweep feel.";
+    else if (v <= 460) g.textContent = "Balanced everyday & gaming range. Comfortable touch control.";
+    else if (v <= 540) g.textContent = "Higher sensitivity feel: Smaller UI elements, test carefully for comfort.";
+    else g.textContent = "Very high DPI preview: May make system UI very small; proceed cautiously.";
+  });
+
+  // HUD Designer
+  const hudSize = document.getElementById("hud-size");
+  const hudX = document.getElementById("hud-x");
+  const hudY = document.getElementById("hud-y");
+  const hudFire = document.getElementById("hud-fire");
+  function updateHud() {
+    hudFire.style.width = hudSize.value + "px";
+    hudFire.style.height = hudSize.value + "px";
+    hudFire.style.left = hudX.value + "%";
+    hudFire.style.top = hudY.value + "%";
+    document.getElementById("hud-size-val").textContent = hudSize.value + " px";
+    document.getElementById("hud-x-val").textContent = hudX.value + "%";
+    document.getElementById("hud-y-val").textContent = hudY.value + "%";
+  }
+  [hudSize, hudX, hudY].forEach((el) => el.addEventListener("input", updateHud));
+
+  // Drag Lab
+  const pad = document.getElementById("drag-pad");
+  const canvas = document.getElementById("drag-canvas");
+  const ctx = canvas.getContext("2d");
+  let dragging = false, startX = 0, startY = 0, startT = 0;
+
+  function resizeCanvas() {
+    canvas.width = pad.clientWidth;
+    canvas.height = pad.clientHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return { x: p.clientX - rect.left, y: p.clientY - rect.top };
+  }
+
+  function startDrag(e) {
+    dragging = true;
+    const p = getPos(e);
+    startX = p.x; startY = p.y; startT = performance.now();
+    document.getElementById("drag-hint").style.display = "none";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.strokeStyle = "#16E65B";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+  }
+  function moveDrag(e) {
+    if (!dragging) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    const dist = Math.round(Math.hypot(p.x - startX, p.y - startY));
+    const ms = Math.round(performance.now() - startT);
+    document.getElementById("drag-dist").textContent = dist + " px";
+    document.getElementById("drag-time").textContent = ms + " ms";
+  }
+  function endDrag() { dragging = false; }
+
+  pad.addEventListener("mousedown", startDrag);
+  pad.addEventListener("mousemove", moveDrag);
+  window.addEventListener("mouseup", endDrag);
+  pad.addEventListener("touchstart", startDrag, { passive: false });
+  pad.addEventListener("touchmove", moveDrag, { passive: false });
+  window.addEventListener("touchend", endDrag);
+
+  document.getElementById("clear-drag").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById("drag-dist").textContent = "0 px";
+    document.getElementById("drag-time").textContent = "0 ms";
+    document.getElementById("drag-hint").style.display = "inline";
+  });
+
+  // Reset Demo
+  document.getElementById("demo-reset-btn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state = { sensi: { ...DEFAULT_SENSI }, profiles: [{ name: "Balanced Default", sensi: { ...DEFAULT_SENSI } }] };
+    document.getElementById("dash-profile-name").textContent = "Balanced Default";
+    dpiSlider.value = 411; dpiSlider.dispatchEvent(new Event("input"));
+    hudSize.value = 58; hudX.value = 78; hudY.value = 68; updateHud();
+    renderSliders(); renderProfiles(); saveState();
+  });
+
+  loadState();
+  renderSliders();
+  renderProfiles();
+  saveState();
+</script>
+</body>
+</html>
