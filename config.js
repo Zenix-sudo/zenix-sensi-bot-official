@@ -19,9 +19,9 @@ const ZENIX_CONFIG = {
   // Official APK Download URL
   // Replace "[ADD_OFFICIAL_APK_DOWNLOAD_URL]" with your direct GitHub Release asset URL,
   // e.g. "https://github.com/Zenix-sudo/zenix-sensi-bot-official/releases/download/v1.0.0/zenix-sensi-bot-v1.0.0.apk"
-  apkDownloadUrl: "[ADD_OFFICIAL_APK_DOWNLOAD_URL]",
+  apkDownloadUrl: "https://github.com/Zenix-sudo/zenix-sensi-bot-official/releases/download/v1.0.0/ZENIX.Sensi.Bot_1.0.apk",
   fallbackDownloadUrl: "",
-  apkFileSize: "Not yet published",
+  apkFileSize: "28.24 MB",
   releaseDate: "Initial Release v1.0.0",
 
   // Official App Icon (with local fallback option)
